@@ -108,3 +108,13 @@ async def set_preferences(
     """S-03-1 취향 입력 (S-03-2 건너뛰기)"""
     await service.set_preferences(member_id, body)
     return ok()
+
+
+@router.post("/logout")
+async def logout(
+    member_id: int = Depends(get_current_member_id),
+    service: AuthService = Depends(get_service),
+):
+    """로그아웃 (112)"""
+    await service.logout(member_id)
+    return ok()

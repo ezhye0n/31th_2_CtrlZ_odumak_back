@@ -6,6 +6,7 @@ from app.domains.auth.models import EmailVerification, Member  # noqa: F401
 from app.domains.book.models import Booklist  # noqa: F401
 from app.domains.comment.models import Comment  # noqa: F401
 from app.domains.memo.models import Attachment, Cluster, Memo, MemoReveal  # noqa: F401
+from app.domains.mypage.models import ArchiveExport  # noqa: F401
 from app.domains.notification.models import Notification  # noqa: F401
 from app.domains.record.models import Bookrecord, BookrecordTrace  # noqa: F401
 from app.domains.report.models import Appeal, Report, ReportSubmission  # noqa: F401

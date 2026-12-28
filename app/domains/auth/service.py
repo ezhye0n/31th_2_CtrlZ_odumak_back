@@ -313,3 +313,11 @@ class AuthService:
             {"genres": body.genres, "purpose": body.purpose}, ensure_ascii=False
         )
         await self.db.commit()
+
+    # 로그아웃
+    async def logout(self, member_id: int) -> None:
+        member = await self.repo.get_member(member_id)
+        if member is None:
+            raise Unauthorized()
+        member.refresh_token_hash = None
+        await self.db.commit()
