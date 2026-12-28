@@ -50,3 +50,30 @@ class CommentItem(BaseModel):
     name: str | None
     comment: str
     created_at: datetime
+
+
+class CommentListResponse(BaseModel):
+    comments: list[CommentItem]
+
+
+class CommentIdResponse(BaseModel):
+    comment_id: int
+
+
+class CommentDeleteResponse(BaseModel):
+    deleted_type: Literal["placeholder", "hard"]
+
+
+class CommentReportResponse(BaseModel):
+    report_id: int
+
+
+class CommentError(BaseModel):
+    code: str
+    message: str
+
+
+class CommentErrorResponse(BaseModel):
+    success: Literal[False] = False
+    data: None = None
+    error: CommentError
