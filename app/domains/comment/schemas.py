@@ -1,13 +1,10 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
 
 # 입력 원문은 공백 포함 120자, 공백 제외 100자 이하로 제한한다.
 CommentContent = Annotated[str, StringConstraints(min_length=1)]
-ReportReason = Annotated[
-    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)
-]
 
 
 def _validate_content_length(v: str) -> str:
@@ -40,7 +37,8 @@ class CommentUpdate(BaseModel):
 
 
 class CommentReportCreate(BaseModel):
-    reason: ReportReason
+    reason: Literal["ABUSE", "SPAM", "OTHER"]
+    detail: str | None = None
 
 
 class CommentItem(BaseModel):

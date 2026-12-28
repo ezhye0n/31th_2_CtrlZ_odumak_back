@@ -8,5 +8,5 @@ from app.domains.comment.models import Comment  # noqa: F401
 from app.domains.memo.models import Attachment, Cluster, Memo, MemoReveal  # noqa: F401
 from app.domains.notification.models import Notification  # noqa: F401
 from app.domains.record.models import Bookrecord, BookrecordTrace  # noqa: F401
-from app.domains.report.models import Appeal, Report  # noqa: F401
+from app.domains.report.models import Appeal, Report, ReportSubmission  # noqa: F401
 from app.domains.room.models import Bookroom, BookroomMember  # noqa: F401

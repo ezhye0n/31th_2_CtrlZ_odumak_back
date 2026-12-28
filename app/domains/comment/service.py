@@ -97,29 +97,12 @@ class CommentService:
 
     async def report(self, member_id: int, comment_id: int, body: CommentReportCreate) -> Report:
         """5. 신고 제출 (한 줄 생각)"""
+        from app.domains.report.schemas import ReportCreate
+        from app.domains.report.service import ReportService
 
-        comment = await self._get_comment_or_404(comment_id)
-        # 댓글이 달린 메모의 독서방 참여자만 신고 가능 (404/403)
-        await self._get_accessible_memo(member_id, comment.memo_id)
-
-        # 본인 댓글 신고 방지 (403)
-        if comment.member_id == member_id:
-            raise Forbidden("CANNOT_REPORT_OWN", "본인이 작성한 댓글은 신고할 수 없습니다.")
-
-        # 동일 사용자 중복 신고 방지 (409)
-        already_reported = await self.repo.exists_report_by_member(comment_id, member_id)
-        if already_reported:
-            raise Conflict("ALREADY_REPORTED", "이미 신고한 댓글입니다.")
-
-        report = Report(
-            reporter_id=member_id,
-            target_member_id=comment.member_id,
-            target_id=comment.comment_id,
-            target_type="COMMENT",
-            reason=body.reason,
-            status="PENDING",
+        return await ReportService(self.db).create(
+            member_id,
+            ReportCreate(
+                target_type="comment", target_id=comment_id, reason=body.reason, detail=body.detail
+            ),
         )
-        self.repo.add_report(report)
-        await self.db.commit()
-        await self.db.refresh(report)
-        return report
