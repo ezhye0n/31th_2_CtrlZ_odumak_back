@@ -1,4 +1,4 @@
-from sqlalchemy import and_, func, literal, select, union_all
+from sqlalchemy import and_, func, literal, select, text, union_all
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -131,7 +131,7 @@ class ReportRepository:
         reason: str,
         bookroom_id: int,
     ) -> Report:
-        """대상별 신고 한 행을 확보하고 집계가 끝날 때까지 잠근다."""
+        """대상별 미처리 신고를 확보하고 집계가 끝날 때까지 잠근다."""
         stmt = (
             insert(Report)
             .values(
@@ -143,17 +143,25 @@ class ReportRepository:
                 reason=reason,
                 status="PENDING",
             )
-            .on_conflict_do_nothing(constraint="uq_report_target")
+            .on_conflict_do_nothing(
+                index_elements=[Report.target_type, Report.target_id],
+                index_where=text("status <> 'RESOLVED'"),
+            )
         )
-        await self.db.execute(stmt)
-        report = await self.db.scalar(
-            select(Report)
-            .where(Report.target_type == target_type, Report.target_id == target_id)
-            .with_for_update()
-        )
-        if report is None:
-            raise RuntimeError("신고 행을 조회할 수 없습니다.")
-        return report
+        while True:
+            await self.db.execute(stmt)
+            report = await self.db.scalar(
+                select(Report)
+                .where(
+                    Report.target_type == target_type,
+                    Report.target_id == target_id,
+                    Report.status != "RESOLVED",
+                )
+                .with_for_update()
+            )
+            if report is not None:
+                return report
+            # 충돌한 신고가 조회 전에 처리 완료되었다면 새 신고를 확보한다.
 
     async def add_submission(
         self,

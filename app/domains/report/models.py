@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, ForeignKey, Index, Integer, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base, CreatedAtMixin
@@ -8,7 +8,15 @@ class Report(Base, CreatedAtMixin):
     """신고 (ERD report)."""
 
     __tablename__ = "report"
-    __table_args__ = (UniqueConstraint("target_type", "target_id", name="uq_report_target"),)
+    __table_args__ = (
+        Index(
+            "uq_report_active_target",
+            "target_type",
+            "target_id",
+            unique=True,
+            postgresql_where=text("status <> 'RESOLVED'"),
+        ),
+    )
 
     report_id: Mapped[int] = mapped_column(primary_key=True)
     # 원문이 삭제되어도 신고가 접수된 방을 조회할 수 있도록 보존한다.
@@ -25,6 +33,9 @@ class Report(Base, CreatedAtMixin):
     reason: Mapped[str] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(20))
     action_type: Mapped[str | None] = mapped_column(String(20))  # 반려/경고/콘텐츠삭제/강퇴
+    auto_hidden_memo: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false")
+    )
 
 
 class Appeal(Base, CreatedAtMixin):

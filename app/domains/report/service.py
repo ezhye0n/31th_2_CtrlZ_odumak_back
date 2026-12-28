@@ -95,6 +95,11 @@ class ReportService:
         try:
             if report.status == "RESOLVED":
                 raise Conflict("REPORT_ALREADY_RESOLVED", "이미 처리된 신고입니다.")
+            if action_type == "REJECT" and report.auto_hidden_memo:
+                memo = await self.db.get(Memo, report.target_id)
+                if memo is not None:
+                    memo.is_hidden = False
+                report.auto_hidden_memo = False
             if action_type == "DELETE":
                 if report.target_type.lower() == "memo":
                     from app.domains.memo.service import MemoService
@@ -136,6 +141,11 @@ class ReportService:
         except Exception:
             await self.db.rollback()
             raise
+
+        if action_type == "KICK":
+            from app.domains.room.service import RoomService
+
+            await RoomService(self.db).offer_next_waiting(room_id)
 
     async def create_appeal(self, member_id: int, report_id: int, body):
         row = await self._locked_review_row(report_id)
@@ -185,8 +195,9 @@ class ReportService:
                 report.status = "ESCALATED"
             if body.target_type == "memo" and report.status == "ESCALATED":
                 spoiler_count = await self.repo.count_submissions(report.report_id, "SPOILER")
-                if spoiler_count >= SPOILER_THRESHOLD:
+                if spoiler_count >= SPOILER_THRESHOLD and not memo.is_hidden:
                     memo.is_hidden = True
+                    report.auto_hidden_memo = True
             await self.db.commit()
         except Exception:
             await self.db.rollback()
