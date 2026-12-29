@@ -44,6 +44,15 @@ class MemoService:
         next_cursor = memos[limit - 1].memo_id if len(memos) > limit else None
         return memos[:limit], next_cursor
 
+    async def get_cluster_memos(self, member_id: int, cluster_id: int) -> list[Memo]:
+        """64. 클러스터 열람. 클러스터가 속한 독서방의 active 참여자만 볼 수 있음."""
+        cluster = await self.repo.get_cluster(cluster_id)
+        if cluster is None:
+            raise NotFound("CLUSTER_NOT_FOUND", "요청한 클러스터를 찾을 수 없습니다.")
+        if await self.repo.get_room_member(cluster.bookroom_id, member_id) is None:
+            raise Forbidden("NOT_ROOM_MEMBER", "독서방 참여자만 이용할 수 있습니다.")
+        return await self.repo.list_by_cluster(cluster_id)
+
     async def create(self, member_id: int, room_id: int, body: MemoCreate) -> Memo:
         room_member = await self._check_room_member(member_id, room_id)
         memo = Memo(member_id=member_id, bookroom_id=room_id, **body.model_dump())

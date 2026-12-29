@@ -75,6 +75,22 @@ async def delete_memo(
     return ok()
 
 
+@router.get("/clusters/{cluster_id}")
+async def get_cluster(
+    cluster_id: int,
+    member_id: int = Depends(get_current_member_id),
+    service: MemoService = Depends(get_service),
+):
+    """64. 클러스터 열람"""
+    memos = await service.get_cluster_memos(member_id, cluster_id)
+    return ok(
+        {
+            "cluster_id": cluster_id,
+            "memos": [MemoItem.model_validate(m).model_dump(mode="json") for m in memos],
+        }
+    )
+
+
 def get_spoiler_service(db: AsyncSession = Depends(get_db)) -> SpoilerService:
     return SpoilerService(db)
 

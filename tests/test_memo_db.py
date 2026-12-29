@@ -265,3 +265,43 @@ async def test_clustering_flow(client, room, fake_embedder):
         async with SessionLocal() as db:
             cluster = await db.scalar(select(Cluster).where(Cluster.cluster_id == a["cluster_id"]))
             assert (cluster is not None) == remains
+
+
+async def test_get_cluster(client, room, fake_embedder):
+    a = (await create(client, room, room["reader"], content="가 첫 메모")).json()["data"]
+    b = (await create(client, room, room["reader"], content="가 비슷한 메모")).json()["data"]
+    c = (await create(client, room, room["reader"], content="나 다른 메모")).json()["data"]
+    assert a["cluster_id"] == b["cluster_id"] != c["cluster_id"]
+
+    # 같은 클러스터의 메모만, 작성 순서대로, 58번 목록과 같은 필드로 반환
+    res = await client.get(f"/api/clusters/{a['cluster_id']}", headers=auth(room["reader"]))
+    assert res.status_code == 200
+    data = res.json()["data"]
+    assert data["cluster_id"] == a["cluster_id"]
+    assert [m["memo_id"] for m in data["memos"]] == [a["memo_id"], b["memo_id"]]
+    assert set(data["memos"][0]) == {
+        "memo_id", "member_id", "chapter", "page", "total_pages", "quote",
+        "content", "is_spoiler", "is_hidden", "cluster_id", "created_at",
+    }  # fmt: skip
+
+    # 없는 클러스터 404, 비참여자 403
+    res = await client.get("/api/clusters/999999999", headers=auth(room["reader"]))
+    assert res.status_code == 404
+    assert res.json()["error"]["code"] == "CLUSTER_NOT_FOUND"
+    res = await client.get(f"/api/clusters/{a['cluster_id']}", headers=auth(room["outsider"]))
+    assert res.status_code == 403
+    assert res.json()["error"]["code"] == "NOT_ROOM_MEMBER"
+
+    # 퇴장하면 참여자가 아니므로 403
+    async with SessionLocal() as db:
+        await db.execute(
+            update(BookroomMember)
+            .where(
+                BookroomMember.bookroom_id == room["room_id"],
+                BookroomMember.member_id == room["reader"],
+            )
+            .values(member_status="left")
+        )
+        await db.commit()
+    res = await client.get(f"/api/clusters/{a['cluster_id']}", headers=auth(room["reader"]))
+    assert res.status_code == 403
