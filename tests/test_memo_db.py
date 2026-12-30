@@ -335,3 +335,52 @@ async def test_hidden_memo_content_is_blank_for_others(client, room, fake_embedd
         mine = (await client.get(url, headers=auth(room["reader"]))).json()["data"]["memos"][0]
         assert mine["content"] == "가 숨김 메모"
         assert mine["quote"] == "인용문"
+
+
+async def test_cluster_summary_cache_invalidated_on_change(client, room, fake_embedder):
+    """65번 AI 요약 캐시(cluster.summary)는 구성이 바뀐 클러스터만 비워져야 한다."""
+    a = (await create(client, room, room["reader"], content="가 첫 메모")).json()["data"]
+    c1 = (await create(client, room, room["reader"], content="나 첫 메모")).json()["data"]
+    c2 = (await create(client, room, room["reader"], content="나 둘째 메모")).json()["data"]
+    ga, gc = a["cluster_id"], c1["cluster_id"]
+    assert c2["cluster_id"] == gc != ga
+
+    async def set_summaries():
+        async with SessionLocal() as db:
+            await db.execute(
+                update(Cluster).where(Cluster.cluster_id.in_([ga, gc])).values(summary="요약")
+            )
+            await db.commit()
+
+    async def summaries():
+        async with SessionLocal() as db:
+            rows = await db.execute(
+                select(Cluster.cluster_id, Cluster.summary).where(Cluster.cluster_id.in_([ga, gc]))
+            )
+            return dict(rows.all())
+
+    # 작성: 들어간 클러스터만 무효화
+    await set_summaries()
+    b = (await create(client, room, room["reader"], content="가 둘째 메모")).json()["data"]
+    assert b["cluster_id"] == ga
+    assert await summaries() == {ga: None, gc: "요약"}
+
+    # 본문 수정으로 클러스터 이동: 빠진 클러스터와 들어간 클러스터 모두 무효화
+    await set_summaries()
+    res = await client.patch(
+        f"/api/memos/{c2['memo_id']}", json={"content": "가 로 바꿈"}, headers=auth(room["reader"])
+    )
+    assert res.json()["data"]["cluster_id"] == ga
+    assert await summaries() == {ga: None, gc: None}
+
+    # 스포일러 여부만 수정: 구성이 그대로라 유지
+    await set_summaries()
+    await client.patch(
+        f"/api/memos/{a['memo_id']}", json={"is_spoiler": True}, headers=auth(room["reader"])
+    )
+    assert await summaries() == {ga: "요약", gc: "요약"}
+
+    # 삭제: 메모가 남은 클러스터는 무효화, 다른 클러스터는 유지
+    await set_summaries()
+    await client.delete(f"/api/memos/{b['memo_id']}", headers=auth(room["reader"]))
+    assert await summaries() == {ga: None, gc: "요약"}

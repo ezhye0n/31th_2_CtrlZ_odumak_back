@@ -7,7 +7,8 @@ data/memos_v1.csv      실제 수집 메모 70개 (「어린 왕자」, 기본 �
 data/memos_v0.csv      합성 메모 73개 (파이프라인 점검용, 참고만)
 evaluate.py            모델 공통 평가 (임베딩 행렬만 넘기면 됨)
 tfidf_baseline.py      TF-IDF baseline 4가지 설정
-results/               실행 결과 JSON (tfidf_baseline_<데이터명>.json)
+embedding_eval.py      임베딩 모델 3종 비교 (768차원 sentence-transformers)
+results/               실행 결과 JSON (tfidf_baseline_<데이터명>.json, embedding_<데이터명>.json)
 ```
 
 ## 실행
@@ -16,6 +17,7 @@ results/               실행 결과 JSON (tfidf_baseline_<데이터명>.json)
 pip install -r requirements-ml.txt   # scikit-learn, numpy
 python experiments/memo_clustering/tfidf_baseline.py                       # v1, 무작위 순서 20개
 python experiments/memo_clustering/tfidf_baseline.py --data experiments/memo_clustering/data/memos_v0.csv --orders 1
+python experiments/memo_clustering/embedding_eval.py                       # torch 추가 설치 필요
 ```
 
 ## 데이터
@@ -101,7 +103,7 @@ python experiments/memo_clustering/tfidf_baseline.py --data experiments/memo_clu
 - 임계값을 0보다 조금만 올려도 ARI가 떨어진다 → **텍스트 유사도로 챕터를 더 쪼개는 순간 손해**. 즉 TF-IDF로는 `SIMILARITY_THRESHOLD`를 정할 수 없다.
 - 인용문을 붙이면 오히려 조금 떨어진다(0.610 → 0.594). v1은 인용문이 4건뿐이라 판단 근거로는 약하다.
 - 같은 작성자 쌍(AUC 0.611)과 다른 작성자 쌍(0.634)이 비슷해, TF-IDF가 문체로 묶는 경향은 보이지 않는다. 임베딩 모델에서도 같은 비교로 "주제"가 아니라 "작성자"로 묶는지 확인할 것.
-- 임베딩 모델의 목표선: **ROC-AUC > 0.61, online ARI > 0.543(챕터 통째 묶기)**. 그룹이 작아서(챕터당 5~10개, 주제 2~3개) 이 하한선 자체가 높다는 점에 유의.
+- 임베딩 모델의 목표선: **ROC-AUC > 0.61, online ARI > 0.543(챕터 통째 묶기)**. 그룹이 작아서(챕터당 5\~10개, 주제 2\~3개) 이 하한선 자체가 높다는 점에 유의.
 
 ## v0 결과 (합성 메모, 참고)
 
@@ -113,19 +115,35 @@ python experiments/memo_clustering/tfidf_baseline.py --data experiments/memo_clu
 
 v0에서 one_per_chapter보다 높게 나온 건 텍스트 덕이 아니라 페이지 위치 창(±0.1)이 클러스터를 나눠 준 효과다 (창을 끄면 0.366~0.383).
 
-## 다음: 임베딩 모델 붙이기
+## v1 결과 (실제 메모, 임베딩 모델)
 
-`evaluate.py`는 (N, D) L2 정규화 행렬만 받으므로 아래처럼 붙이면 같은 기준으로 비교된다.
+`embedding_eval.py`, 무작위 순서 20개 평균. 서비스에 바로 넣을 수 있도록 출력 768차원 모델만 비교했다.
 
-```python
-from sentence_transformers import SentenceTransformer
-from evaluate import load_memos, pairwise_metrics, sweep_online
+| config | ROC-AUC | AP | best F1 | ARI (online) | 최적 임계값 | 클러스터 수 (정답 19) |
+|---|---|---|---|---|---|---|
+| ko-sroberta (`jhgan/ko-sroberta-multitask`, 현재 서비스) | **0.624** | **0.533** | 0.600 | 0.546 | 0.175 | 8.3 |
+| ko-sroberta + quote | 0.618 | 0.526 | 0.600 | 0.548 | 0.175 | 8.2 |
+| kr-sbert (`snunlp/KR-SBERT-V40K-klueNLI-augSTS`) | 0.603 | 0.488 | 0.592 | 0.550 | 0.275 | 10.4 |
+| e5-base (`intfloat/multilingual-e5-base`, `query: ` 접두사) | 0.591 | 0.496 | 0.589 | 0.543 | 0.0 | 8.0 |
+| (참고) TF-IDF char_wb | 0.610 | 0.530 | 0.583 | 0.543 | 0.0 | 8.0 |
+| (참고) one_per_chapter | – | – | – | 0.543 | – | 8.0 |
 
-memos = load_memos()
-model = SentenceTransformer("jhgan/ko-sroberta-multitask")
-X = model.encode([m.content for m in memos], normalize_embeddings=True)
-print(pairwise_metrics(memos, X), sweep_online(memos, X, n_orders=20)[0])
-```
+임계값별 online ARI (ko-sroberta):
 
-e5 계열은 입력 앞에 `"query: "` 접두사를 붙여야 한다. 파인튜닝 모델을 평가할 때는 학습에 쓴 메모가 평가셋에 섞이지 않게 나눌 것
-(70개로는 파인튜닝·평가를 동시에 하기 어려우므로 v1은 평가 전용으로 두는 것을 권장).
+| 임계값 | 0 | 0.1 | 0.175 | 0.2 | 0.25 | 0.3 | 0.35 | 0.4 | 0.5 | **0.6 (현재 서비스)** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ARI | 0.543 | 0.545 | 0.547 | 0.546 | 0.543 | 0.540 | 0.521 | 0.507 | 0.441 | **0.349** |
+| 클러스터 수 | 8.0 | 8.1 | 8.3 | 8.3 | 9.3 | 10.2 | 15.3 | 18.5 | 33.3 | **44.9** |
+
+해석:
+- **목표선(AUC > 0.61, ARI > 0.543)을 넘는 건 ko-sroberta뿐이고, 넘는 폭도 아주 작다.** AUC 0.624는 TF-IDF(0.610)와 거의 같고, ARI 0.546은 챕터 통째 묶기(0.543)와 무작위 순서 표준편차(약 0.01) 안의 차이다.
+- 같은 주제 쌍과 다른 주제 쌍의 평균 유사도가 0.471 vs 0.401로, TF-IDF(0.060 vs 0.042)보다는 벌어지지만 분포가 많이 겹친다.
+- **현재 서비스 임계값 0.6은 너무 높다.** 70개 메모가 평균 44.9개 클러스터로 쪼개져 대부분이 1개짜리 클러스터가 되고, ARI가 0.349로 떨어진다.
+- 임계값 0.1\~0.3 구간은 ARI가 0.540\~0.547로 사실상 같다. 이 구간 안에서는 "얼마나 잘게 나눌지"를 화면 기준으로 정해도 된다 (0.175면 챕터당 거의 1개, 0.3이면 챕터 8개가 10개 정도로 나뉨).
+- e5-base는 모든 쌍의 유사도가 0.86 근처에 몰려 있어(같은 주제 0.869, 다른 주제 0.860) 임계값으로 나누기 어렵다.
+- 같은 작성자 쌍 AUC 0.616, 다른 작성자 쌍 0.645로, 임베딩 모델도 문체로 묶는 경향은 보이지 않는다.
+- v1에는 페이지 정보가 없어 위치 창(±0.1)이 꺼진 결과다. 실서비스에서는 페이지가 있으면 후보가 더 좁아져서 같은 임계값에서 클러스터가 더 잘게 나뉜다.
+- 가장 헷갈린 쌍은 20장에서 어린 왕자가 장미 정원을 보고 우는 장면에 대한 메모(A20-3 "장미가 창피해할까 걱정" / C20-2 "장미를 소유물로 생각", 유사도 0.76)처럼 같은 장면을 다른 관점에서 쓴 경우다. 장면이 같으면 주제가 달라도 유사도가 높게 나온다.
+
+결론: 메모 70개, 챕터당 5\~10개 규모에서는 어떤 모델도 챕터 단위 묶기보다 확실히 낫지 않다. 모델은 현재 서비스의 ko-sroberta를 유지하고, 임계값은 0.6에서 0.1\~0.3 구간으로 내리는 것이 맞다. 더 정확한 비교에는 작성자가 아닌 2명이 라벨링한 더 큰 평가셋이 필요하다.
+
