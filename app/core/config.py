@@ -22,10 +22,13 @@ class Settings(BaseSettings):
     # 구글 로그인: identity token의 aud와 비교
     GOOGLE_CLIENT_ID: str = ""
 
-    # 메일 발송 (HTTP 메일 API). 비어 있으면 발송 대신 서버 로그에 출력
-    MAIL_API_URL: str = ""
-    MAIL_API_KEY: str = ""
-    MAIL_FROM: str = ""
+    # 메일 발송 (Gmail SMTP, STARTTLS 587). SMTP_PASSWORD는 Gmail 앱 비밀번호
+    # SMTP_USER·SMTP_PASSWORD·MAIL_FROM 중 하나라도 비어 있으면 발송 대신 서버 로그에 출력
+    SMTP_HOST: str = "smtp.gmail.com"
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    MAIL_FROM: str = ""  # 예: 오두막 책방 <ctrlz.odumak@gmail.com>
     # 비밀번호 재설정 메일에 넣을 FE 페이지 주소 (?token=... 이 붙음)
     PASSWORD_RESET_URL: str = ""
 
