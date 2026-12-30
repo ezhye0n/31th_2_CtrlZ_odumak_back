@@ -53,3 +53,11 @@ class MemoItem(BaseModel):
     is_hidden: bool
     cluster_id: int | None
     created_at: datetime
+
+    @classmethod
+    def for_viewer(cls, memo, viewer_id: int) -> dict:
+        """신고로 숨김 처리된 메모는 작성자 본인이 아니면 본문과 인용문을 비워서 내려준다."""
+        item = cls.model_validate(memo)
+        if item.is_hidden and item.member_id != viewer_id:
+            item = item.model_copy(update={"content": "", "quote": None})
+        return item.model_dump(mode="json")

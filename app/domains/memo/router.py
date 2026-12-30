@@ -32,7 +32,7 @@ async def list_memos(
     )
     return ok(
         {
-            "memos": [MemoItem.model_validate(m).model_dump(mode="json") for m in memos],
+            "memos": [MemoItem.for_viewer(m, member_id) for m in memos],
             "next_cursor": next_cursor,
         }
     )
@@ -86,7 +86,7 @@ async def get_cluster(
     return ok(
         {
             "cluster_id": cluster_id,
-            "memos": [MemoItem.model_validate(m).model_dump(mode="json") for m in memos],
+            "memos": [MemoItem.for_viewer(m, member_id) for m in memos],
         }
     )
 

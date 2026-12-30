@@ -307,6 +307,36 @@ async def test_get_cluster(client, room, fake_embedder):
     assert res.status_code == 403
 
 
+async def test_hidden_memo_content_is_blank_for_others(client, room, fake_embedder):
+    memo = (
+        await create(client, room, room["reader"], quote="인용문", content="가 숨김 메모")
+    ).json()
+    memo = memo["data"]
+    async with SessionLocal() as db:
+        # outsider를 같은 방 참여자로 추가하고, reader의 메모를 신고로 숨김 처리
+        db.add(
+            BookroomMember(
+                bookroom_id=room["room_id"],
+                member_id=room["outsider"],
+                joined_at=datetime.now(UTC),
+            )
+        )
+        await db.execute(update(Memo).where(Memo.memo_id == memo["memo_id"]).values(is_hidden=True))
+        await db.commit()
+
+    urls = (f"/api/rooms/{room['room_id']}/memos", f"/api/clusters/{memo['cluster_id']}")
+    for url in urls:
+        # 다른 참여자에게는 본문과 인용문을 비워서 반환
+        other = (await client.get(url, headers=auth(room["outsider"]))).json()["data"]["memos"][0]
+        assert other["is_hidden"] is True
+        assert other["content"] == ""
+        assert other["quote"] is None
+        # 작성자 본인에게는 그대로 반환
+        mine = (await client.get(url, headers=auth(room["reader"]))).json()["data"]["memos"][0]
+        assert mine["content"] == "가 숨김 메모"
+        assert mine["quote"] == "인용문"
+
+
 async def test_cluster_summary_cache_invalidated_on_change(client, room, fake_embedder):
     """65번 AI 요약 캐시(cluster.summary)는 구성이 바뀐 클러스터만 비워져야 한다."""
     a = (await create(client, room, room["reader"], content="가 첫 메모")).json()["data"]
