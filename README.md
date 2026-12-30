@@ -35,6 +35,17 @@ alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
+### 목업 데이터 (메모, 클러스터)
+
+FE 연동이나 AI 요약 테스트용으로 「어린 왕자」 독서방 1개, 목업 회원 4명, 실제 수집 메모 70개, 클러스터를 넣는다.
+임베딩이 꺼져 있으면 정답 주제대로 클러스터를 직접 만든다. 계정과 room_id는 실행 결과에 출력된다.
+
+```bash
+docker compose exec api python -m scripts.seed_memos            # 이미 있으면 건너뜀
+docker compose exec api python -m scripts.seed_memos --reset    # 지우고 다시 생성
+docker compose exec api python -m scripts.seed_memos --delete   # 목업 데이터만 삭제
+```
+
 ## 2. 폴더 구조
 
 ```
