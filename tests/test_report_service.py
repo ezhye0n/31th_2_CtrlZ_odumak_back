@@ -46,6 +46,9 @@ def make_row(**overrides):
         def __getitem__(self, index):
             return report if index == 0 else None
 
+        def __iter__(self):
+            return iter((report, self.bookroom_id, report.target_member_id, "내용"))
+
     return report, Row()
 
 
@@ -95,4 +98,64 @@ async def test_appeal_requires_completed_sanction():
         await service.create_appeal(4, 1, AppealCreate(reason="재검토"))
     with pytest.raises(Forbidden):
         await service.create_appeal(5, 1, AppealCreate(reason="재검토"))
+    db.commit.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_get_detail_hides_reporter_from_target():
+    service, db = make_service()
+    report, row = make_row(
+        target_type="memo",
+        target_id=5,
+        target_member_id=4,
+        reporter_id=2,
+        created_at="2026-01-01T00:00:00Z",
+    )
+    service.repo.get_with_target.return_value = row
+    service.repo.latest_appeal.return_value = None
+    db.get.side_effect = lambda model, pk: {
+        4: SimpleNamespace(member_id=4, name="피신고자", role="user"),
+        2: SimpleNamespace(member_id=2, name="신고자", role="user"),
+        3: SimpleNamespace(owner_id=7),
+    }.get(pk)
+
+    detail = await service.get_detail(4, 1)
+    assert detail.reporter is None
+    assert detail.target_member is not None and detail.target_member.member_id == 4
+
+
+@pytest.mark.asyncio
+async def test_get_detail_shows_reporter_to_admin():
+    service, db = make_service()
+    report, row = make_row(
+        target_type="memo",
+        target_id=5,
+        target_member_id=4,
+        reporter_id=2,
+        created_at="2026-01-01T00:00:00Z",
+    )
+    service.repo.get_with_target.return_value = row
+    service.repo.latest_appeal.return_value = None
+    db.get.side_effect = lambda model, pk: {
+        1: SimpleNamespace(member_id=1, name="운영자", role="admin"),
+        4: SimpleNamespace(member_id=4, name="피신고자", role="user"),
+        2: SimpleNamespace(member_id=2, name="신고자", role="user"),
+        3: SimpleNamespace(owner_id=7),
+    }.get(pk)
+
+    detail = await service.get_detail(1, 1)
+    assert detail.reporter is not None and detail.reporter.member_id == 2
+
+
+@pytest.mark.asyncio
+async def test_owner_cannot_review_report_against_self():
+    service, db = make_service()
+    report, row = make_row(target_member_id=7, status="PENDING")
+    service.repo.lock.return_value = report
+    service.repo.get_with_target.return_value = row
+    db.get.return_value = SimpleNamespace(owner_id=7)
+
+    with pytest.raises(Forbidden) as exc:
+        await service.room_review(7, 1, ReportReview(action_type="REJECT"))
+    assert exc.value.code == "ADMIN_REVIEW_REQUIRED"
     db.commit.assert_not_awaited()

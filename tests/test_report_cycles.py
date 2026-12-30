@@ -78,3 +78,19 @@ async def test_only_unresolved_reports_are_reused():
     select_params = select_stmt.compile(dialect=postgresql.dialect()).params
     assert "WHERE status <> 'RESOLVED'" in insert_sql
     assert "RESOLVED" in select_params.values()
+
+
+async def test_report_against_owner_escalates_immediately(monkeypatch):
+    service, db = make_service()
+    memo = SimpleNamespace(member_id=7, bookroom_id=3, is_hidden=False)
+    report = SimpleNamespace(report_id=14, status="PENDING", auto_hidden_memo=False)
+    monkeypatch.setattr(CommentService, "_get_accessible_memo", AsyncMock(return_value=memo))
+    service.repo.get_or_create_locked.return_value = report
+    service.repo.count_submissions.return_value = 1
+    db.get.return_value = SimpleNamespace(owner_id=7)
+
+    result = await service.create(2, ReportCreate(target_type="memo", target_id=5, reason="ABUSE"))
+    assert result is report
+    assert report.status == "ESCALATED"
+    assert not report.auto_hidden_memo and not memo.is_hidden
+    db.commit.assert_awaited_once()

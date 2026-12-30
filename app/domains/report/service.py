@@ -65,22 +65,23 @@ class ReportService:
     async def get_detail(self, member_id: int, report_id: int):
         row = await self._review_row(report_id)
         report = row[0]
-        if not (
-            await self._is_admin(member_id)
-            or await self._is_owner(member_id, row.bookroom_id)
-            or report.target_member_id == member_id
-            or member_id in await self.repo.submission_reporters(report_id)
-        ):
+        is_admin = await self._is_admin(member_id)
+        is_owner = await self._is_owner(member_id, row.bookroom_id)
+        is_target = report.target_member_id == member_id
+        is_reporter = member_id in await self.repo.submission_reporters(report_id)
+        if not (is_admin or is_owner or is_target or is_reporter):
             raise Forbidden("FORBIDDEN", "해당 신고 내역을 조회할 권한이 없습니다.")
-        return await self._detail_data(report_id)
+        hide_reporter = is_target and not is_admin
+        return await self._detail_data(report_id, hide_reporter=hide_reporter)
 
     async def room_review(self, member_id: int, report_id: int, body):
         row = await self._locked_review_row(report_id)
+        report = row[0]
         if not await self._is_owner(member_id, row.bookroom_id):
             raise Forbidden("ROOM_OWNER_ONLY", "방장만 수행할 수 있는 작업입니다.")
-        if row[0].status == "ESCALATED":
+        if report.status == "ESCALATED" or report.target_member_id == member_id:
             raise Forbidden("ADMIN_REVIEW_REQUIRED", "운영자 검토가 필요한 신고입니다.")
-        await self._apply_review(row[0], row.bookroom_id, body.action_type)
+        await self._apply_review(report, row.bookroom_id, body.action_type)
 
     async def admin_review(self, member_id: int, report_id: int, body):
         if not await self._is_admin(member_id):
@@ -191,7 +192,8 @@ class ReportService:
             )
             await self.repo.add_submission(report.report_id, member_id, body.reason, body.detail)
             count = await self.repo.count_submissions(report.report_id)
-            if report.status == "PENDING" and count >= ESCALATION_THRESHOLD:
+            is_target_owner = await self._is_owner(target_member_id, memo.bookroom_id)
+            if report.status == "PENDING" and (count >= ESCALATION_THRESHOLD or is_target_owner):
                 report.status = "ESCALATED"
             if body.target_type == "memo" and report.status == "ESCALATED":
                 spoiler_count = await self.repo.count_submissions(report.report_id, "SPOILER")
@@ -229,7 +231,9 @@ class ReportService:
         member = await self.db.get(Member, member_id)
         return ReportMember(member_id=member.member_id, name=member.name) if member else None
 
-    async def _detail_data(self, report_id: int) -> ReportDetail | None:
+    async def _detail_data(
+        self, report_id: int, *, hide_reporter: bool = False
+    ) -> ReportDetail | None:
         row = await self.repo.get_with_target(report_id)
         if row is None or row.bookroom_id is None:
             return None
@@ -237,7 +241,7 @@ class ReportService:
         return self._report_detail(
             report,
             room_id,
-            await self._member_item(report.reporter_id),
+            None if hide_reporter else await self._member_item(report.reporter_id),
             await self._member_item(report.target_member_id),
             content,
             await self.repo.latest_appeal(report_id),
