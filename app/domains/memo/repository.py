@@ -71,6 +71,11 @@ class MemoRepository:
     async def delete_cluster(self, cluster: Cluster) -> None:
         await self.db.delete(cluster)
 
+    async def list_by_cluster(self, cluster_id: int) -> list[Memo]:
+        """64. 클러스터에 속한 메모 전체, 작성 순서대로."""
+        stmt = select(Memo).where(Memo.cluster_id == cluster_id).order_by(Memo.memo_id.asc())
+        return list((await self.db.scalars(stmt)).all())
+
     async def count_cluster_memos(self, cluster_id: int) -> int:
         stmt = select(func.count()).select_from(Memo).where(Memo.cluster_id == cluster_id)
         return await self.db.scalar(stmt) or 0

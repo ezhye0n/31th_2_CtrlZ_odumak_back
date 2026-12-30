@@ -66,3 +66,14 @@ async def test_reveal_requires_token(client):
 async def test_reveal_rejects_invalid_memo_id(client):
     res = await client.post("/api/memos/not-an-int/reveal", headers=AUTH)
     assert res.status_code == 400
+
+
+async def test_get_cluster_requires_token(client):
+    res = await client.get("/api/clusters/1")
+    assert res.status_code == 401
+    assert res.json()["error"]["code"] == "UNAUTHORIZED"
+
+
+async def test_get_cluster_rejects_invalid_cluster_id(client):
+    res = await client.get("/api/clusters/not-an-int", headers=AUTH)
+    assert res.status_code == 400
