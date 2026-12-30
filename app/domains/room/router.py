@@ -12,6 +12,7 @@ from app.domains.room.schemas import (
     PasswordVerifyRequest,
     RoomClosePreviewRequest,
     RoomCreateRequest,
+    RoomExtendRequest,
     RoomJoinRequest,
     RoomOwnerDelegateRequest,
     RoomUpdateRequest,
@@ -253,6 +254,20 @@ async def cancel_waitlist(
 ):
     # S-34-4 대기 취소 - 우선참여권 보유자면 다음 대기자에게 넘김
     await RoomService(db).cancel_waitlist(member_id=member_id, room_id=room_id)
+    return ok(None)
+
+
+@router.post("/{room_id}/extend")
+async def extend_room(
+    room_id: int,
+    body: RoomExtendRequest,
+    member_id: int = Depends(get_current_member_id),
+    db: AsyncSession = Depends(get_db),
+):
+    # S-41-2(55번) 방장 기간 연장 신청
+    await RoomService(db).extend_room(
+        member_id=member_id, room_id=room_id, extend_days=body.extend_days
+    )
     return ok(None)
 
 

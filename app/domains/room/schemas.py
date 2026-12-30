@@ -170,3 +170,7 @@ class PasswordVerifyResponse(BaseModel):
 
 class WaitlistResponse(BaseModel):
     waiting_position: int
+
+
+class RoomExtendRequest(BaseModel):
+    extend_days: int = Field(gt=0)
