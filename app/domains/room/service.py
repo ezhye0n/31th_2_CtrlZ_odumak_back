@@ -543,6 +543,68 @@ class RoomService:
         offered = await self.repo.count_offered(room.bookroom_id, now)
         return active + offered >= room.max_capacity
 
+    # ---- 기간 만료 관리 (S-41-1, S-41-2, S-42-1, S-42-2) ----
+
+    async def extend_room(self, member_id: int, room_id: int, extend_days: int) -> None:
+        # S-41-2(55번): 방장이 기간 연장 신청
+        room = await self._check_room_owner(member_id, room_id)
+        if room.status == ROOM_CLOSED:
+            raise Conflict("ROOM_CLOSED", "종료된 독서방이에요.")
+
+        room.end_date = room.end_date + timedelta(days=extend_days)
+
+        # 참여자 전원 알림 적재 (Notification 모델 바로 사용!)
+        members = await self.repo.list_active_members(room_id)
+        for rm in members:
+            self.repo.add(
+                Notification(
+                    member_id=rm.member_id,
+                    type="ROOM_EXTENDED",
+                    message=f"'{room.title}' 독서방 기간이 {extend_days}일 연장되었어요.",
+                    deeplink=f"/rooms/{room_id}",
+                )
+            )
+        await self.db.commit()
+
+    async def send_expiring_room_notifications(self) -> int:
+        # S-41-1: 종료 3일 전 알림 발송 (배치용 내부 로직)
+        now = datetime.now(UTC)
+        target_date = (now + timedelta(days=3)).date()
+        target_start = datetime.combine(target_date, datetime.min.time(), tzinfo=UTC)
+        target_end = target_start + timedelta(days=1)
+
+        expiring_rooms = await self.repo.list_expiring_rooms(target_start, target_end)
+        for room in expiring_rooms:
+            members = await self.repo.list_active_members(room.bookroom_id)
+            for rm in members:
+                self.repo.add(
+                    Notification(
+                        member_id=rm.member_id,
+                        type="ROOM_EXPIRING_SOON",
+                        message=f"'{room.title}' 독서방 종료가 3일 남았어요.",
+                        deeplink=f"/rooms/{room.bookroom_id}",
+                    )
+                )
+        await self.db.commit()
+        return len(expiring_rooms)
+
+    async def process_expired_rooms(self) -> int:
+        # S-42-1(56번): 연장 없이 기간 만료 시 자동 종료 + S-42-2(57번): 아카이브 저장
+        now = datetime.now(UTC)
+        expired_rooms = await self.repo.list_expired_rooms(now)
+
+        for room in expired_rooms:
+            members = await self.repo.list_active_members(room.bookroom_id)
+            for rm in members:
+                archive_status = "완독" if rm.status == "completed" else "중단"
+                # TODO: 아카이브 테이블(Bookrecord) 모델 머지 후 archive_status 저장 연동
+                _ = archive_status
+
+            room.status = ROOM_CLOSED
+
+        await self.db.commit()
+        return len(expired_rooms)
+
 
 def _is_valid_invite(room: Bookroom, invite_code: str | None) -> bool:
     # 이 방의 현재 초대코드이고 만료 전인지

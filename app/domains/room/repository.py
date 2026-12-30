@@ -172,3 +172,29 @@ class RoomRepository:
             )
         )
         return await self.db.scalar(stmt) or 0
+
+    # ---- 기간 만료 관리 (S-41-1, S-42-1, S-42-2) ----
+
+    async def list_active_members(self, room_id: int) -> list[BookroomMember]:
+        stmt = select(BookroomMember).where(
+            BookroomMember.bookroom_id == room_id,
+            BookroomMember.member_status == "active",
+        )
+        return list((await self.db.scalars(stmt)).all())
+
+    async def list_expiring_rooms(
+        self, target_start: datetime, target_end: datetime
+    ) -> list[Bookroom]:
+        stmt = select(Bookroom).where(
+            Bookroom.status != "CLOSED",
+            Bookroom.end_date >= target_start,
+            Bookroom.end_date < target_end,
+        )
+        return list((await self.db.scalars(stmt)).all())
+
+    async def list_expired_rooms(self, now: datetime) -> list[Bookroom]:
+        stmt = select(Bookroom).where(
+            Bookroom.status != "CLOSED",
+            Bookroom.end_date < now,
+        )
+        return list((await self.db.scalars(stmt)).all())
