@@ -11,7 +11,9 @@ from app.domains.memo.models import Cluster, Memo
 from app.domains.memo.repository import MemoRepository
 from app.ml import embedder
 
-SIMILARITY_THRESHOLD = 0.6  # TODO: 평가 데이터셋으로 튜닝
+# 실제 메모 70개 평가 결과 0.1~0.3에서 ARI가 거의 같고, 0.6은 대부분 1개짜리 클러스터로 쪼개짐
+# (experiments/memo_clustering/README.md 임베딩 모델 결과 참고)
+SIMILARITY_THRESHOLD = 0.3
 POSITION_WINDOW = 0.1  # 페이지 상대 위치(0~1) 기준 후보 범위 ±10%
 
 

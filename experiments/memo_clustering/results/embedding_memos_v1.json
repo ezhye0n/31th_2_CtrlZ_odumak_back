@@ -1,0 +1,2657 @@
+{
+  "data": "memos_v1.csv",
+  "n_memos": 70,
+  "n_orders": 20,
+  "trivial": {
+    "one_per_chapter": {
+      "ari": 0.5434,
+      "nmi": 0.8365
+    },
+    "singletons": {
+      "ari": 0.0,
+      "nmi": 0.802
+    }
+  },
+  "runs": {
+    "ko-sroberta": {
+      "model": "jhgan/ko-sroberta-multitask",
+      "dim": 768,
+      "pairwise": {
+        "n_pairs": 290,
+        "pos_ratio": 0.403,
+        "roc_auc": 0.6242,
+        "avg_precision": 0.5332,
+        "best_f1": 0.6,
+        "best_f1_threshold": 0.3042,
+        "mean_sim_pos": 0.4711,
+        "mean_sim_neg": 0.4012
+      },
+      "similarity_gap": {
+        "same_topic": 0.4711,
+        "diff_topic": 0.4012
+      },
+      "author_split_auc": {
+        "same_author": 0.6156,
+        "diff_author": 0.6447
+      },
+      "online_best": {
+        "threshold": 0.175,
+        "ari": 0.5465,
+        "ari_std": 0.0107,
+        "nmi": 0.8382,
+        "n_pred_clusters": 8.3,
+        "n_gold_clusters": 19,
+        "n_orders": 20
+      },
+      "online_sweep": [
+        {
+          "threshold": 0.0,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.025,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.05,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.075,
+          "ari": 0.5436,
+          "ari_std": 0.0008,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.1,
+          "ari": 0.5453,
+          "ari_std": 0.0075,
+          "nmi": 0.8375,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.125,
+          "ari": 0.5453,
+          "ari_std": 0.0075,
+          "nmi": 0.8375,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.15,
+          "ari": 0.5453,
+          "ari_std": 0.0075,
+          "nmi": 0.8375,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.175,
+          "ari": 0.5465,
+          "ari_std": 0.0107,
+          "nmi": 0.8382,
+          "n_pred_clusters": 8.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.2,
+          "ari": 0.5458,
+          "ari_std": 0.0112,
+          "nmi": 0.838,
+          "n_pred_clusters": 8.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.225,
+          "ari": 0.5464,
+          "ari_std": 0.0144,
+          "nmi": 0.8381,
+          "n_pred_clusters": 8.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.25,
+          "ari": 0.5434,
+          "ari_std": 0.0149,
+          "nmi": 0.8366,
+          "n_pred_clusters": 9.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.275,
+          "ari": 0.5388,
+          "ari_std": 0.0184,
+          "nmi": 0.8354,
+          "n_pred_clusters": 9.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.3,
+          "ari": 0.5399,
+          "ari_std": 0.0194,
+          "nmi": 0.836,
+          "n_pred_clusters": 10.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.325,
+          "ari": 0.5316,
+          "ari_std": 0.02,
+          "nmi": 0.8315,
+          "n_pred_clusters": 12.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.35,
+          "ari": 0.5206,
+          "ari_std": 0.0315,
+          "nmi": 0.8284,
+          "n_pred_clusters": 15.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.375,
+          "ari": 0.5111,
+          "ari_std": 0.0274,
+          "nmi": 0.8263,
+          "n_pred_clusters": 17.6,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.4,
+          "ari": 0.5073,
+          "ari_std": 0.024,
+          "nmi": 0.8252,
+          "n_pred_clusters": 18.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.425,
+          "ari": 0.5007,
+          "ari_std": 0.0259,
+          "nmi": 0.8273,
+          "n_pred_clusters": 22.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.45,
+          "ari": 0.4932,
+          "ari_std": 0.0253,
+          "nmi": 0.8296,
+          "n_pred_clusters": 24.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.475,
+          "ari": 0.4798,
+          "ari_std": 0.03,
+          "nmi": 0.83,
+          "n_pred_clusters": 28.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.5,
+          "ari": 0.4413,
+          "ari_std": 0.0236,
+          "nmi": 0.8292,
+          "n_pred_clusters": 33.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.525,
+          "ari": 0.4312,
+          "ari_std": 0.0235,
+          "nmi": 0.8277,
+          "n_pred_clusters": 34.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.55,
+          "ari": 0.4246,
+          "ari_std": 0.0275,
+          "nmi": 0.8325,
+          "n_pred_clusters": 37.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.575,
+          "ari": 0.3925,
+          "ari_std": 0.0321,
+          "nmi": 0.8279,
+          "n_pred_clusters": 40.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.6,
+          "ari": 0.3488,
+          "ari_std": 0.032,
+          "nmi": 0.8228,
+          "n_pred_clusters": 44.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.625,
+          "ari": 0.3004,
+          "ari_std": 0.045,
+          "nmi": 0.8193,
+          "n_pred_clusters": 47.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.65,
+          "ari": 0.2115,
+          "ari_std": 0.0329,
+          "nmi": 0.8105,
+          "n_pred_clusters": 52.6,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.675,
+          "ari": 0.1858,
+          "ari_std": 0.0306,
+          "nmi": 0.8087,
+          "n_pred_clusters": 54.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.7,
+          "ari": 0.1266,
+          "ari_std": 0.0152,
+          "nmi": 0.8031,
+          "n_pred_clusters": 57.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.725,
+          "ari": 0.0914,
+          "ari_std": 0.0138,
+          "nmi": 0.8057,
+          "n_pred_clusters": 61.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.75,
+          "ari": 0.0298,
+          "ari_std": 0.001,
+          "nmi": 0.8003,
+          "n_pred_clusters": 66.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.775,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.8,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.825,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.85,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.875,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.9,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.925,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.95,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        }
+      ],
+      "hardest_pairs": {
+        "false_positive_like": [
+          [
+            0.758,
+            "A20-3",
+            "C20-2"
+          ],
+          [
+            0.752,
+            "A07-1",
+            "A07-4"
+          ],
+          [
+            0.725,
+            "A08-4",
+            "A08-5"
+          ],
+          [
+            0.716,
+            "A02-4",
+            "A02-5"
+          ],
+          [
+            0.714,
+            "A13-1",
+            "A13-4"
+          ]
+        ],
+        "false_negative_like": [
+          [
+            0.115,
+            "D13-4",
+            "D13-5"
+          ],
+          [
+            0.146,
+            "A14-2",
+            "B14-2"
+          ],
+          [
+            0.169,
+            "C20-1",
+            "C20-3"
+          ],
+          [
+            0.17,
+            "B14-1",
+            "B14-2"
+          ],
+          [
+            0.192,
+            "A20-5",
+            "C20-3"
+          ]
+        ]
+      }
+    },
+    "ko-sroberta+quote": {
+      "model": "jhgan/ko-sroberta-multitask",
+      "dim": 768,
+      "pairwise": {
+        "n_pairs": 290,
+        "pos_ratio": 0.403,
+        "roc_auc": 0.6176,
+        "avg_precision": 0.5258,
+        "best_f1": 0.6,
+        "best_f1_threshold": 0.3047,
+        "mean_sim_pos": 0.4719,
+        "mean_sim_neg": 0.4073
+      },
+      "similarity_gap": {
+        "same_topic": 0.4719,
+        "diff_topic": 0.4073
+      },
+      "author_split_auc": {
+        "same_author": 0.61,
+        "diff_author": 0.6346
+      },
+      "online_best": {
+        "threshold": 0.175,
+        "ari": 0.5482,
+        "ari_std": 0.0125,
+        "nmi": 0.8394,
+        "n_pred_clusters": 8.2,
+        "n_gold_clusters": 19,
+        "n_orders": 20
+      },
+      "online_sweep": [
+        {
+          "threshold": 0.0,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.025,
+          "ari": 0.5451,
+          "ari_std": 0.0075,
+          "nmi": 0.8375,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.05,
+          "ari": 0.5451,
+          "ari_std": 0.0075,
+          "nmi": 0.8375,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.075,
+          "ari": 0.5451,
+          "ari_std": 0.0075,
+          "nmi": 0.8375,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.1,
+          "ari": 0.5468,
+          "ari_std": 0.0103,
+          "nmi": 0.8386,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.125,
+          "ari": 0.5468,
+          "ari_std": 0.0103,
+          "nmi": 0.8386,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.15,
+          "ari": 0.5468,
+          "ari_std": 0.0103,
+          "nmi": 0.8386,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.175,
+          "ari": 0.5482,
+          "ari_std": 0.0125,
+          "nmi": 0.8394,
+          "n_pred_clusters": 8.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.2,
+          "ari": 0.5472,
+          "ari_std": 0.0132,
+          "nmi": 0.839,
+          "n_pred_clusters": 8.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.225,
+          "ari": 0.5447,
+          "ari_std": 0.0125,
+          "nmi": 0.8379,
+          "n_pred_clusters": 8.6,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.25,
+          "ari": 0.5422,
+          "ari_std": 0.0122,
+          "nmi": 0.8368,
+          "n_pred_clusters": 8.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.275,
+          "ari": 0.5399,
+          "ari_std": 0.0168,
+          "nmi": 0.8365,
+          "n_pred_clusters": 9.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.3,
+          "ari": 0.5433,
+          "ari_std": 0.0201,
+          "nmi": 0.8384,
+          "n_pred_clusters": 10.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.325,
+          "ari": 0.5338,
+          "ari_std": 0.0237,
+          "nmi": 0.8339,
+          "n_pred_clusters": 11.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.35,
+          "ari": 0.5216,
+          "ari_std": 0.028,
+          "nmi": 0.8293,
+          "n_pred_clusters": 14.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.375,
+          "ari": 0.5027,
+          "ari_std": 0.0287,
+          "nmi": 0.8209,
+          "n_pred_clusters": 16.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.4,
+          "ari": 0.4968,
+          "ari_std": 0.0274,
+          "nmi": 0.8188,
+          "n_pred_clusters": 17.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.425,
+          "ari": 0.4971,
+          "ari_std": 0.0295,
+          "nmi": 0.8223,
+          "n_pred_clusters": 20.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.45,
+          "ari": 0.4829,
+          "ari_std": 0.0266,
+          "nmi": 0.8256,
+          "n_pred_clusters": 24.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.475,
+          "ari": 0.4679,
+          "ari_std": 0.0293,
+          "nmi": 0.8253,
+          "n_pred_clusters": 26.7,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.5,
+          "ari": 0.4299,
+          "ari_std": 0.0234,
+          "nmi": 0.8248,
+          "n_pred_clusters": 32.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.525,
+          "ari": 0.4156,
+          "ari_std": 0.0248,
+          "nmi": 0.8222,
+          "n_pred_clusters": 33.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.55,
+          "ari": 0.4071,
+          "ari_std": 0.0284,
+          "nmi": 0.8271,
+          "n_pred_clusters": 36.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.575,
+          "ari": 0.3885,
+          "ari_std": 0.029,
+          "nmi": 0.8251,
+          "n_pred_clusters": 38.7,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.6,
+          "ari": 0.3555,
+          "ari_std": 0.0315,
+          "nmi": 0.8217,
+          "n_pred_clusters": 42.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.625,
+          "ari": 0.2981,
+          "ari_std": 0.0448,
+          "nmi": 0.8157,
+          "n_pred_clusters": 46.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.65,
+          "ari": 0.2095,
+          "ari_std": 0.0327,
+          "nmi": 0.807,
+          "n_pred_clusters": 51.6,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.675,
+          "ari": 0.1858,
+          "ari_std": 0.0306,
+          "nmi": 0.8087,
+          "n_pred_clusters": 54.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.7,
+          "ari": 0.1266,
+          "ari_std": 0.0152,
+          "nmi": 0.8031,
+          "n_pred_clusters": 57.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.725,
+          "ari": 0.0914,
+          "ari_std": 0.0138,
+          "nmi": 0.8057,
+          "n_pred_clusters": 61.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.75,
+          "ari": 0.0298,
+          "ari_std": 0.001,
+          "nmi": 0.8003,
+          "n_pred_clusters": 66.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.775,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.8,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.825,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.85,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.875,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.9,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.925,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.95,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        }
+      ],
+      "hardest_pairs": {
+        "false_positive_like": [
+          [
+            0.758,
+            "A20-3",
+            "C20-2"
+          ],
+          [
+            0.752,
+            "A07-1",
+            "A07-4"
+          ],
+          [
+            0.725,
+            "A08-4",
+            "A08-5"
+          ],
+          [
+            0.716,
+            "A02-4",
+            "A02-5"
+          ],
+          [
+            0.714,
+            "A13-1",
+            "A13-4"
+          ]
+        ],
+        "false_negative_like": [
+          [
+            0.018,
+            "D13-4",
+            "D13-5"
+          ],
+          [
+            0.146,
+            "A14-2",
+            "B14-2"
+          ],
+          [
+            0.169,
+            "C20-1",
+            "C20-3"
+          ],
+          [
+            0.17,
+            "B14-1",
+            "B14-2"
+          ],
+          [
+            0.192,
+            "A20-5",
+            "C20-3"
+          ]
+        ]
+      }
+    },
+    "kr-sbert": {
+      "model": "snunlp/KR-SBERT-V40K-klueNLI-augSTS",
+      "dim": 768,
+      "pairwise": {
+        "n_pairs": 290,
+        "pos_ratio": 0.403,
+        "roc_auc": 0.6033,
+        "avg_precision": 0.4878,
+        "best_f1": 0.592,
+        "best_f1_threshold": 0.2209,
+        "mean_sim_pos": 0.4665,
+        "mean_sim_neg": 0.4049
+      },
+      "similarity_gap": {
+        "same_topic": 0.4665,
+        "diff_topic": 0.4049
+      },
+      "author_split_auc": {
+        "same_author": 0.6033,
+        "diff_author": 0.6186
+      },
+      "online_best": {
+        "threshold": 0.275,
+        "ari": 0.5497,
+        "ari_std": 0.0133,
+        "nmi": 0.8386,
+        "n_pred_clusters": 10.4,
+        "n_gold_clusters": 19,
+        "n_orders": 20
+      },
+      "online_sweep": [
+        {
+          "threshold": 0.0,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.025,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.05,
+          "ari": 0.5436,
+          "ari_std": 0.0008,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.075,
+          "ari": 0.5448,
+          "ari_std": 0.0017,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.1,
+          "ari": 0.5447,
+          "ari_std": 0.0018,
+          "nmi": 0.8364,
+          "n_pred_clusters": 8.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.125,
+          "ari": 0.5447,
+          "ari_std": 0.0018,
+          "nmi": 0.8364,
+          "n_pred_clusters": 8.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.15,
+          "ari": 0.5467,
+          "ari_std": 0.0006,
+          "nmi": 0.8362,
+          "n_pred_clusters": 9.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.175,
+          "ari": 0.5478,
+          "ari_std": 0.0051,
+          "nmi": 0.8369,
+          "n_pred_clusters": 9.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.2,
+          "ari": 0.5476,
+          "ari_std": 0.0056,
+          "nmi": 0.8367,
+          "n_pred_clusters": 9.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.225,
+          "ari": 0.5478,
+          "ari_std": 0.0103,
+          "nmi": 0.838,
+          "n_pred_clusters": 9.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.25,
+          "ari": 0.5491,
+          "ari_std": 0.0117,
+          "nmi": 0.8385,
+          "n_pred_clusters": 9.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.275,
+          "ari": 0.5497,
+          "ari_std": 0.0133,
+          "nmi": 0.8386,
+          "n_pred_clusters": 10.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.3,
+          "ari": 0.5444,
+          "ari_std": 0.0177,
+          "nmi": 0.8352,
+          "n_pred_clusters": 11.6,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.325,
+          "ari": 0.5471,
+          "ari_std": 0.0161,
+          "nmi": 0.837,
+          "n_pred_clusters": 12.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.35,
+          "ari": 0.5443,
+          "ari_std": 0.0213,
+          "nmi": 0.8383,
+          "n_pred_clusters": 13.7,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.375,
+          "ari": 0.5284,
+          "ari_std": 0.0228,
+          "nmi": 0.8344,
+          "n_pred_clusters": 17.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.4,
+          "ari": 0.5102,
+          "ari_std": 0.0217,
+          "nmi": 0.8278,
+          "n_pred_clusters": 19.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.425,
+          "ari": 0.491,
+          "ari_std": 0.0266,
+          "nmi": 0.8243,
+          "n_pred_clusters": 22.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.45,
+          "ari": 0.4694,
+          "ari_std": 0.0237,
+          "nmi": 0.8183,
+          "n_pred_clusters": 25.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.475,
+          "ari": 0.4573,
+          "ari_std": 0.0261,
+          "nmi": 0.8178,
+          "n_pred_clusters": 27.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.5,
+          "ari": 0.444,
+          "ari_std": 0.0233,
+          "nmi": 0.8267,
+          "n_pred_clusters": 32.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.525,
+          "ari": 0.4091,
+          "ari_std": 0.0307,
+          "nmi": 0.8217,
+          "n_pred_clusters": 34.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.55,
+          "ari": 0.3658,
+          "ari_std": 0.0297,
+          "nmi": 0.8166,
+          "n_pred_clusters": 39.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.575,
+          "ari": 0.333,
+          "ari_std": 0.0238,
+          "nmi": 0.8125,
+          "n_pred_clusters": 41.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.6,
+          "ari": 0.3247,
+          "ari_std": 0.022,
+          "nmi": 0.818,
+          "n_pred_clusters": 45.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.625,
+          "ari": 0.2888,
+          "ari_std": 0.0246,
+          "nmi": 0.8161,
+          "n_pred_clusters": 48.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.65,
+          "ari": 0.2152,
+          "ari_std": 0.014,
+          "nmi": 0.8087,
+          "n_pred_clusters": 52.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.675,
+          "ari": 0.2065,
+          "ari_std": 0.0147,
+          "nmi": 0.8132,
+          "n_pred_clusters": 54.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.7,
+          "ari": 0.1742,
+          "ari_std": 0.0247,
+          "nmi": 0.8091,
+          "n_pred_clusters": 57.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.725,
+          "ari": 0.1048,
+          "ari_std": 0.0217,
+          "nmi": 0.7991,
+          "n_pred_clusters": 61.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.75,
+          "ari": 0.0725,
+          "ari_std": 0.0256,
+          "nmi": 0.8025,
+          "n_pred_clusters": 65.6,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.775,
+          "ari": 0.0423,
+          "ari_std": 0.0171,
+          "nmi": 0.8005,
+          "n_pred_clusters": 66.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.8,
+          "ari": 0.0152,
+          "ari_std": 0.0,
+          "nmi": 0.8009,
+          "n_pred_clusters": 68.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.825,
+          "ari": 0.0161,
+          "ari_std": 0.0,
+          "nmi": 0.8042,
+          "n_pred_clusters": 69.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.85,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.875,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.9,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.925,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.95,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        }
+      ],
+      "hardest_pairs": {
+        "false_positive_like": [
+          [
+            0.803,
+            "A20-3",
+            "C20-2"
+          ],
+          [
+            0.791,
+            "C20-2",
+            "C20-4"
+          ],
+          [
+            0.777,
+            "A20-5",
+            "C20-4"
+          ],
+          [
+            0.76,
+            "A20-1",
+            "A20-3"
+          ],
+          [
+            0.757,
+            "A20-1",
+            "C20-4"
+          ]
+        ],
+        "false_negative_like": [
+          [
+            0.049,
+            "D21-2",
+            "D21-4"
+          ],
+          [
+            0.091,
+            "B14-1",
+            "B14-2"
+          ],
+          [
+            0.126,
+            "C07-1",
+            "C07-2"
+          ],
+          [
+            0.141,
+            "A21-5",
+            "D21-4"
+          ],
+          [
+            0.158,
+            "D13-4",
+            "D13-5"
+          ]
+        ]
+      }
+    },
+    "kr-sbert+quote": {
+      "model": "snunlp/KR-SBERT-V40K-klueNLI-augSTS",
+      "dim": 768,
+      "pairwise": {
+        "n_pairs": 290,
+        "pos_ratio": 0.403,
+        "roc_auc": 0.5877,
+        "avg_precision": 0.4791,
+        "best_f1": 0.5891,
+        "best_f1_threshold": 0.1926,
+        "mean_sim_pos": 0.4694,
+        "mean_sim_neg": 0.4178
+      },
+      "similarity_gap": {
+        "same_topic": 0.4694,
+        "diff_topic": 0.4178
+      },
+      "author_split_auc": {
+        "same_author": 0.5936,
+        "diff_author": 0.5938
+      },
+      "online_best": {
+        "threshold": 0.25,
+        "ari": 0.5469,
+        "ari_std": 0.0125,
+        "nmi": 0.8386,
+        "n_pred_clusters": 9.2,
+        "n_gold_clusters": 19,
+        "n_orders": 20
+      },
+      "online_sweep": [
+        {
+          "threshold": 0.0,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.025,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.05,
+          "ari": 0.5436,
+          "ari_std": 0.0008,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.075,
+          "ari": 0.5436,
+          "ari_std": 0.0008,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.1,
+          "ari": 0.5435,
+          "ari_std": 0.0009,
+          "nmi": 0.8364,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.125,
+          "ari": 0.5435,
+          "ari_std": 0.0009,
+          "nmi": 0.8364,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.15,
+          "ari": 0.5437,
+          "ari_std": 0.0014,
+          "nmi": 0.8363,
+          "n_pred_clusters": 8.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.175,
+          "ari": 0.5454,
+          "ari_std": 0.0076,
+          "nmi": 0.8372,
+          "n_pred_clusters": 8.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.2,
+          "ari": 0.5453,
+          "ari_std": 0.0076,
+          "nmi": 0.837,
+          "n_pred_clusters": 8.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.225,
+          "ari": 0.5458,
+          "ari_std": 0.0116,
+          "nmi": 0.8381,
+          "n_pred_clusters": 9.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.25,
+          "ari": 0.5469,
+          "ari_std": 0.0125,
+          "nmi": 0.8386,
+          "n_pred_clusters": 9.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.275,
+          "ari": 0.546,
+          "ari_std": 0.0128,
+          "nmi": 0.8378,
+          "n_pred_clusters": 9.6,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.3,
+          "ari": 0.5409,
+          "ari_std": 0.0166,
+          "nmi": 0.8346,
+          "n_pred_clusters": 11.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.325,
+          "ari": 0.5383,
+          "ari_std": 0.0168,
+          "nmi": 0.8338,
+          "n_pred_clusters": 11.7,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.35,
+          "ari": 0.5352,
+          "ari_std": 0.0189,
+          "nmi": 0.8348,
+          "n_pred_clusters": 12.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.375,
+          "ari": 0.5183,
+          "ari_std": 0.0195,
+          "nmi": 0.8299,
+          "n_pred_clusters": 15.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.4,
+          "ari": 0.5025,
+          "ari_std": 0.0201,
+          "nmi": 0.8248,
+          "n_pred_clusters": 18.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.425,
+          "ari": 0.4821,
+          "ari_std": 0.0237,
+          "nmi": 0.8212,
+          "n_pred_clusters": 22.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.45,
+          "ari": 0.4625,
+          "ari_std": 0.0225,
+          "nmi": 0.8161,
+          "n_pred_clusters": 24.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.475,
+          "ari": 0.4595,
+          "ari_std": 0.0295,
+          "nmi": 0.8188,
+          "n_pred_clusters": 26.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.5,
+          "ari": 0.4331,
+          "ari_std": 0.0281,
+          "nmi": 0.8214,
+          "n_pred_clusters": 31.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.525,
+          "ari": 0.4081,
+          "ari_std": 0.036,
+          "nmi": 0.8185,
+          "n_pred_clusters": 33.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.55,
+          "ari": 0.3637,
+          "ari_std": 0.0309,
+          "nmi": 0.8139,
+          "n_pred_clusters": 37.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.575,
+          "ari": 0.3207,
+          "ari_std": 0.0181,
+          "nmi": 0.8084,
+          "n_pred_clusters": 40.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.6,
+          "ari": 0.3109,
+          "ari_std": 0.0167,
+          "nmi": 0.8138,
+          "n_pred_clusters": 44.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.625,
+          "ari": 0.2659,
+          "ari_std": 0.0228,
+          "nmi": 0.8131,
+          "n_pred_clusters": 49.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.65,
+          "ari": 0.2152,
+          "ari_std": 0.014,
+          "nmi": 0.8087,
+          "n_pred_clusters": 52.2,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.675,
+          "ari": 0.2065,
+          "ari_std": 0.0147,
+          "nmi": 0.8132,
+          "n_pred_clusters": 54.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.7,
+          "ari": 0.1742,
+          "ari_std": 0.0247,
+          "nmi": 0.8091,
+          "n_pred_clusters": 57.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.725,
+          "ari": 0.1048,
+          "ari_std": 0.0217,
+          "nmi": 0.7991,
+          "n_pred_clusters": 61.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.75,
+          "ari": 0.0725,
+          "ari_std": 0.0256,
+          "nmi": 0.8025,
+          "n_pred_clusters": 65.6,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.775,
+          "ari": 0.0423,
+          "ari_std": 0.0171,
+          "nmi": 0.8005,
+          "n_pred_clusters": 66.5,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.8,
+          "ari": 0.0152,
+          "ari_std": 0.0,
+          "nmi": 0.8009,
+          "n_pred_clusters": 68.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.825,
+          "ari": 0.0161,
+          "ari_std": 0.0,
+          "nmi": 0.8042,
+          "n_pred_clusters": 69.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.85,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.875,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.9,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.925,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.95,
+          "ari": 0.0,
+          "ari_std": 0.0,
+          "nmi": 0.802,
+          "n_pred_clusters": 70.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        }
+      ],
+      "hardest_pairs": {
+        "false_positive_like": [
+          [
+            0.803,
+            "A20-3",
+            "C20-2"
+          ],
+          [
+            0.791,
+            "C20-2",
+            "C20-4"
+          ],
+          [
+            0.777,
+            "A20-5",
+            "C20-4"
+          ],
+          [
+            0.76,
+            "A20-1",
+            "A20-3"
+          ],
+          [
+            0.757,
+            "A20-1",
+            "C20-4"
+          ]
+        ],
+        "false_negative_like": [
+          [
+            0.091,
+            "B14-1",
+            "B14-2"
+          ],
+          [
+            0.126,
+            "C07-1",
+            "C07-2"
+          ],
+          [
+            0.177,
+            "D13-4",
+            "D13-5"
+          ],
+          [
+            0.193,
+            "A14-1",
+            "B14-2"
+          ],
+          [
+            0.204,
+            "D21-2",
+            "D21-4"
+          ]
+        ]
+      }
+    },
+    "e5-base": {
+      "model": "intfloat/multilingual-e5-base",
+      "dim": 768,
+      "pairwise": {
+        "n_pairs": 290,
+        "pos_ratio": 0.403,
+        "roc_auc": 0.5906,
+        "avg_precision": 0.4959,
+        "best_f1": 0.5892,
+        "best_f1_threshold": 0.8385,
+        "mean_sim_pos": 0.8689,
+        "mean_sim_neg": 0.8595
+      },
+      "similarity_gap": {
+        "same_topic": 0.8689,
+        "diff_topic": 0.8595
+      },
+      "author_split_auc": {
+        "same_author": 0.6078,
+        "diff_author": 0.5986
+      },
+      "online_best": {
+        "threshold": 0.0,
+        "ari": 0.5434,
+        "ari_std": 0.0,
+        "nmi": 0.8365,
+        "n_pred_clusters": 8.0,
+        "n_gold_clusters": 19,
+        "n_orders": 20
+      },
+      "online_sweep": [
+        {
+          "threshold": 0.0,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.025,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.05,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.075,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.1,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.125,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.15,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.175,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.2,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.225,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.25,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.275,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.3,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.325,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.35,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.375,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.4,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.425,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.45,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.475,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.5,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.525,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.55,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.575,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.6,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.625,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.65,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.675,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.7,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.725,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.75,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.775,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.8,
+          "ari": 0.5421,
+          "ari_std": 0.0042,
+          "nmi": 0.8358,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.825,
+          "ari": 0.5406,
+          "ari_std": 0.0047,
+          "nmi": 0.835,
+          "n_pred_clusters": 8.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.85,
+          "ari": 0.5243,
+          "ari_std": 0.026,
+          "nmi": 0.8317,
+          "n_pred_clusters": 13.8,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.875,
+          "ari": 0.4555,
+          "ari_std": 0.0288,
+          "nmi": 0.8262,
+          "n_pred_clusters": 28.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.9,
+          "ari": 0.271,
+          "ari_std": 0.0237,
+          "nmi": 0.8198,
+          "n_pred_clusters": 48.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.925,
+          "ari": 0.0918,
+          "ari_std": 0.0138,
+          "nmi": 0.804,
+          "n_pred_clusters": 61.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.95,
+          "ari": -0.0008,
+          "ari_std": 0.0,
+          "nmi": 0.7986,
+          "n_pred_clusters": 69.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        }
+      ],
+      "hardest_pairs": {
+        "false_positive_like": [
+          [
+            0.951,
+            "A07-1",
+            "A07-4"
+          ],
+          [
+            0.933,
+            "A13-1",
+            "A13-4"
+          ],
+          [
+            0.931,
+            "A07-2",
+            "A07-4"
+          ],
+          [
+            0.927,
+            "A08-4",
+            "A08-5"
+          ],
+          [
+            0.922,
+            "A20-1",
+            "C20-4"
+          ]
+        ],
+        "false_negative_like": [
+          [
+            0.779,
+            "D13-4",
+            "D13-5"
+          ],
+          [
+            0.811,
+            "A20-1",
+            "A20-2"
+          ],
+          [
+            0.813,
+            "A13-3",
+            "D13-1"
+          ],
+          [
+            0.813,
+            "A21-2",
+            "D21-5"
+          ],
+          [
+            0.818,
+            "A20-4",
+            "C20-5"
+          ]
+        ]
+      }
+    },
+    "e5-base+quote": {
+      "model": "intfloat/multilingual-e5-base",
+      "dim": 768,
+      "pairwise": {
+        "n_pairs": 290,
+        "pos_ratio": 0.403,
+        "roc_auc": 0.5764,
+        "avg_precision": 0.4873,
+        "best_f1": 0.5815,
+        "best_f1_threshold": 0.8106,
+        "mean_sim_pos": 0.8694,
+        "mean_sim_neg": 0.8615
+      },
+      "similarity_gap": {
+        "same_topic": 0.8694,
+        "diff_topic": 0.8615
+      },
+      "author_split_auc": {
+        "same_author": 0.6007,
+        "diff_author": 0.5715
+      },
+      "online_best": {
+        "threshold": 0.0,
+        "ari": 0.5434,
+        "ari_std": 0.0,
+        "nmi": 0.8365,
+        "n_pred_clusters": 8.0,
+        "n_gold_clusters": 19,
+        "n_orders": 20
+      },
+      "online_sweep": [
+        {
+          "threshold": 0.0,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.025,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.05,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.075,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.1,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.125,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.15,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.175,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.2,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.225,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.25,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.275,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.3,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.325,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.35,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.375,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.4,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.425,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.45,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.475,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.5,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.525,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.55,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.575,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.6,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.625,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.65,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.675,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.7,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.725,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.75,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.775,
+          "ari": 0.5434,
+          "ari_std": 0.0,
+          "nmi": 0.8365,
+          "n_pred_clusters": 8.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.8,
+          "ari": 0.5421,
+          "ari_std": 0.0042,
+          "nmi": 0.8358,
+          "n_pred_clusters": 8.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.825,
+          "ari": 0.5415,
+          "ari_std": 0.0046,
+          "nmi": 0.8353,
+          "n_pred_clusters": 8.3,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.85,
+          "ari": 0.5201,
+          "ari_std": 0.0262,
+          "nmi": 0.8296,
+          "n_pred_clusters": 12.7,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.875,
+          "ari": 0.4503,
+          "ari_std": 0.0277,
+          "nmi": 0.8209,
+          "n_pred_clusters": 26.1,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.9,
+          "ari": 0.2687,
+          "ari_std": 0.0235,
+          "nmi": 0.8163,
+          "n_pred_clusters": 47.9,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.925,
+          "ari": 0.0904,
+          "ari_std": 0.0137,
+          "nmi": 0.8005,
+          "n_pred_clusters": 60.4,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        },
+        {
+          "threshold": 0.95,
+          "ari": -0.0008,
+          "ari_std": 0.0,
+          "nmi": 0.7986,
+          "n_pred_clusters": 69.0,
+          "n_gold_clusters": 19,
+          "n_orders": 20
+        }
+      ],
+      "hardest_pairs": {
+        "false_positive_like": [
+          [
+            0.951,
+            "A07-1",
+            "A07-4"
+          ],
+          [
+            0.933,
+            "A13-1",
+            "A13-4"
+          ],
+          [
+            0.931,
+            "A07-2",
+            "A07-4"
+          ],
+          [
+            0.927,
+            "A08-4",
+            "A08-5"
+          ],
+          [
+            0.926,
+            "A21-4",
+            "D21-5"
+          ]
+        ],
+        "false_negative_like": [
+          [
+            0.778,
+            "D13-4",
+            "D13-5"
+          ],
+          [
+            0.811,
+            "A20-1",
+            "A20-2"
+          ],
+          [
+            0.813,
+            "A13-3",
+            "D13-1"
+          ],
+          [
+            0.818,
+            "A20-4",
+            "C20-5"
+          ],
+          [
+            0.82,
+            "B14-1",
+            "B14-2"
+          ]
+        ]
+      }
+    }
+  }
+}
