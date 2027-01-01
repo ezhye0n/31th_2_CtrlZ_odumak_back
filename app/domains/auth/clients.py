@@ -97,8 +97,17 @@ async def send_mail(to: str, subject: str, text: str) -> None:
         await asyncio.to_thread(_send_smtp, message)
     except (smtplib.SMTPException, OSError) as e:
         # 예외 메시지에 계정 정보가 섞이지 않도록 종류만 기록
-        logger.warning("메일 발송 실패: to=%s error=%s", to, type(e).__name__)
+        logger.warning("메일 발송 실패: to=%s error=%s", mask_email(to), type(e).__name__)
         raise MailSendError from e
+
+
+def mask_email(email: str) -> str:
+    # 로그용 이메일 가리기: juan1234@gmail.com -> ju***@gmail.com, ab@x.com -> a***@x.com
+    local, sep, domain = email.partition("@")
+    if not sep or not local:
+        return "***"
+    visible = local[:2] if len(local) > 2 else local[:1]
+    return f"{visible}***@{domain}"
 
 
 def _send_smtp(message: EmailMessage) -> None:

@@ -8,7 +8,7 @@ import pytest
 
 from app.core.config import settings
 from app.domains.auth import clients
-from app.domains.auth.clients import MailSendError, send_mail
+from app.domains.auth.clients import MailSendError, mask_email, send_mail
 
 PASSWORD = "app-password-1234"
 
@@ -85,6 +85,9 @@ async def test_send_mail_smtp_error_raises_mail_send_error(smtp, mail_settings, 
 
     assert "메일 발송 실패" in caplog.text
     assert PASSWORD not in caplog.text
+    # 받는 사람 이메일은 가려서 기록
+    assert "reader@example.com" not in caplog.text
+    assert "re***@example.com" in caplog.text
 
 
 async def test_send_mail_connection_error_raises_mail_send_error(smtp, mail_settings, caplog):
@@ -95,3 +98,20 @@ async def test_send_mail_connection_error_raises_mail_send_error(smtp, mail_sett
             await send_mail("reader@example.com", "제목", "본문")
 
     assert PASSWORD not in caplog.text
+    assert "reader@example.com" not in caplog.text
+
+
+@pytest.mark.parametrize(
+    ("email", "masked"),
+    [
+        ("juan1234@gmail.com", "ju***@gmail.com"),
+        ("abc@gmail.com", "ab***@gmail.com"),
+        ("ab@gmail.com", "a***@gmail.com"),
+        ("a@gmail.com", "a***@gmail.com"),
+        ("not-an-email", "***"),
+        ("@gmail.com", "***"),
+        ("", "***"),
+    ],
+)
+def test_mask_email(email, masked):
+    assert mask_email(email) == masked
