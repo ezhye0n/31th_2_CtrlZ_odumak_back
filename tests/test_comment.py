@@ -1,7 +1,7 @@
 """DB 없이 확인 가능한 한 줄 생각(comment) 요청 검증 테스트."""
 
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
@@ -116,9 +116,10 @@ async def test_report_comment_rejects_non_room_member_with_403():
     service.memo_repo.get_room_member.return_value = None
 
     with pytest.raises(Forbidden) as exc_info:
-        await service.report(
-            member_id=2, comment_id=1, body=CommentReportCreate(reason="신고 사유")
-        )
+        with patch("app.domains.comment.service.CommentService", return_value=service):
+            await service.report(
+                member_id=2, comment_id=1, body=CommentReportCreate(reason="ABUSE")
+            )
 
     assert exc_info.value.code == "NOT_ROOM_MEMBER"
     service.repo.add_report.assert_not_called()
@@ -213,7 +214,7 @@ async def test_delete_comment_with_replies_performs_placeholder_delete():
 
 # 5. 신고 제출 (POST /api/comments/{comment_id}/reports)
 async def test_report_comment_requires_token(client):
-    res = await client.post("/api/comments/1/reports", json={"reason": "부적절한 내용"})
+    res = await client.post("/api/comments/1/reports", json={"reason": "ABUSE"})
     assert res.status_code == 401
     assert res.json()["error"]["code"] == "UNAUTHORIZED"
 
@@ -231,23 +232,31 @@ async def test_report_own_comment_raises_403():
     )
 
     with pytest.raises(Forbidden) as exc_info:
-        await service.report(
-            member_id=1, comment_id=1, body=CommentReportCreate(reason="신고 사유")
-        )
+        with patch("app.domains.comment.service.CommentService", return_value=service):
+            await service.report(
+                member_id=1, comment_id=1, body=CommentReportCreate(reason="ABUSE")
+            )
 
     assert exc_info.value.code == "CANNOT_REPORT_OWN"
 
 
-async def test_report_duplicate_comment_raises_409():
+async def test_report_comment_delegates_to_report_service():
     service = _make_service()
-    service.repo.get.return_value = Comment(
-        comment_id=1, member_id=2, memo_id=1, parent_id=None, comment="타인 댓글", is_deleted=False
-    )
-    service.repo.exists_report_by_member.return_value = True
-
-    with pytest.raises(Conflict) as exc_info:
-        await service.report(
-            member_id=1, comment_id=1, body=CommentReportCreate(reason="중복 신고")
+    report = SimpleNamespace(report_id=12)
+    with patch(
+        "app.domains.report.service.ReportService.create",
+        new_callable=AsyncMock,
+        return_value=report,
+    ) as create:
+        result = await service.report(
+            member_id=1, comment_id=1, body=CommentReportCreate(reason="SPAM", detail="광고")
         )
 
-    assert exc_info.value.code == "ALREADY_REPORTED"
+    assert result is report
+    create.assert_awaited_once()
+    member_id, body = create.await_args.args
+    assert member_id == 1
+    assert body.target_type == "comment"
+    assert body.target_id == 1
+    assert body.reason == "SPAM"
+    assert body.detail == "광고"

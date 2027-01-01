@@ -15,6 +15,8 @@ from app.domains.book.router import router as book_router
 from app.domains.comment.router import router as comment_router
 from app.domains.home.router import router as home_router
 from app.domains.memo.router import router as memo_router
+from app.domains.mypage.router import router as mypage_router
+from app.domains.report.router import router as report_router
 from app.domains.room.router import invite_router
 from app.domains.room.router import router as room_router
 from app.ml import embedder
@@ -67,5 +69,7 @@ api.include_router(book_router)
 api.include_router(room_router)
 api.include_router(invite_router)
 api.include_router(home_router)
+api.include_router(report_router)
+api.include_router(mypage_router)
 # 담당 도메인 라우터는 여기 한 줄씩 추가 (room, community, notification ...)
 app.include_router(api)

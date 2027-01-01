@@ -2,12 +2,17 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.deps import get_current_member_id
-from app.common.response import ok
+from app.common.response import ApiResponse, ok
 from app.core.database import get_db
 from app.domains.comment.schemas import (
     CommentCreate,
+    CommentDeleteResponse,
+    CommentErrorResponse,
+    CommentIdResponse,
     CommentItem,
+    CommentListResponse,
     CommentReportCreate,
+    CommentReportResponse,
     CommentUpdate,
 )
 from app.domains.comment.service import CommentService
@@ -15,11 +20,28 @@ from app.domains.comment.service import CommentService
 router = APIRouter(tags=["댓글"])
 
 
+def error_responses(*codes: int) -> dict:
+    descriptions = {
+        400: "잘못된 요청",
+        401: "인증 필요",
+        403: "권한 없음",
+        404: "대상 없음",
+        409: "이미 존재하는 댓글",
+    }
+    return {
+        code: {"model": CommentErrorResponse, "description": descriptions[code]} for code in codes
+    }
+
+
 def get_service(db: AsyncSession = Depends(get_db)) -> CommentService:
     return CommentService(db)
 
 
-@router.get("/memos/{memo_id}/comments")
+@router.get(
+    "/memos/{memo_id}/comments",
+    response_model=ApiResponse[CommentListResponse],
+    responses=error_responses(400, 401, 403, 404),
+)
 async def list_comments(
     memo_id: int,
     member_id: int = Depends(get_current_member_id),
@@ -41,7 +63,12 @@ async def list_comments(
     return ok({"comments": comments})
 
 
-@router.post("/memos/{memo_id}/comments", status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/memos/{memo_id}/comments",
+    status_code=status.HTTP_201_CREATED,
+    response_model=ApiResponse[CommentIdResponse],
+    responses=error_responses(400, 401, 403, 404, 409),
+)
 async def create_comment(
     memo_id: int,
     body: CommentCreate,
@@ -53,7 +80,11 @@ async def create_comment(
     return ok({"comment_id": comment.comment_id})
 
 
-@router.patch("/comments/{comment_id}")
+@router.patch(
+    "/comments/{comment_id}",
+    response_model=ApiResponse[CommentIdResponse],
+    responses=error_responses(400, 401, 403, 404),
+)
 async def update_comment(
     comment_id: int,
     body: CommentUpdate,
@@ -65,7 +96,11 @@ async def update_comment(
     return ok({"comment_id": comment.comment_id})
 
 
-@router.delete("/comments/{comment_id}")
+@router.delete(
+    "/comments/{comment_id}",
+    response_model=ApiResponse[CommentDeleteResponse],
+    responses=error_responses(400, 401, 403, 404),
+)
 async def delete_comment(
     comment_id: int,
     member_id: int = Depends(get_current_member_id),
@@ -76,7 +111,12 @@ async def delete_comment(
     return ok({"deleted_type": deleted_type})
 
 
-@router.post("/comments/{comment_id}/reports", status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/comments/{comment_id}/reports",
+    status_code=status.HTTP_201_CREATED,
+    response_model=ApiResponse[CommentReportResponse],
+    responses=error_responses(400, 401, 403, 404),
+)
 async def report_comment(
     comment_id: int,
     body: CommentReportCreate,
