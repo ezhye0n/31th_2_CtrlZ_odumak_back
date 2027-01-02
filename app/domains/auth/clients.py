@@ -1,7 +1,11 @@
 """외부 서비스 호출 (메일 발송, 카카오·구글 토큰 검증)."""
 
+import asyncio
 import logging
+import smtplib
+import ssl
 from dataclasses import dataclass
+from email.message import EmailMessage
 
 import httpx
 
@@ -10,6 +14,7 @@ from app.core.config import settings
 logger = logging.getLogger(__name__)
 
 TIMEOUT = httpx.Timeout(5.0)
+SMTP_TIMEOUT = 10  # 초
 KAKAO_USER_URL = "https://kapi.kakao.com/v2/user/me"
 GOOGLE_TOKENINFO_URL = "https://oauth2.googleapis.com/tokeninfo"
 SUPPORTED_PROVIDERS = ("kakao", "google")
@@ -72,7 +77,7 @@ async def _google(client: httpx.AsyncClient, token: str) -> SocialProfile:
 
 
 def mail_enabled() -> bool:
-    return bool(settings.MAIL_API_URL and settings.MAIL_API_KEY and settings.MAIL_FROM)
+    return bool(settings.SMTP_USER and settings.SMTP_PASSWORD and settings.MAIL_FROM)
 
 
 async def send_mail(to: str, subject: str, text: str) -> None:
@@ -80,14 +85,33 @@ async def send_mail(to: str, subject: str, text: str) -> None:
     if not mail_enabled():
         logger.info("[메일 미발송] to=%s subject=%s\n%s", to, subject, text)
         return
-    body = {"from": settings.MAIL_FROM, "to": [to], "subject": subject, "text": text}
-    headers = {"Authorization": f"Bearer {settings.MAIL_API_KEY}"}
+
+    message = EmailMessage()
+    message["From"] = settings.MAIL_FROM
+    message["To"] = to
+    message["Subject"] = subject
+    message.set_content(text, charset="utf-8")  # 한글 제목·본문 UTF-8
+
     try:
-        async with httpx.AsyncClient(timeout=TIMEOUT) as client:
-            res = await client.post(settings.MAIL_API_URL, json=body, headers=headers)
-    except httpx.HTTPError as e:
-        logger.warning("메일 발송 요청 실패: %s", e)
+        # smtplib은 블로킹이라 별도 스레드에서 실행
+        await asyncio.to_thread(_send_smtp, message)
+    except (smtplib.SMTPException, OSError) as e:
+        # 예외 메시지에 계정 정보가 섞이지 않도록 종류만 기록
+        logger.warning("메일 발송 실패: to=%s error=%s", mask_email(to), type(e).__name__)
         raise MailSendError from e
-    if res.status_code >= 400:
-        logger.warning("메일 발송 실패: %s %s", res.status_code, res.text[:200])
-        raise MailSendError
+
+
+def mask_email(email: str) -> str:
+    # 로그용 이메일 가리기: juan1234@gmail.com -> ju***@gmail.com, ab@x.com -> a***@x.com
+    local, sep, domain = email.partition("@")
+    if not sep or not local:
+        return "***"
+    visible = local[:2] if len(local) > 2 else local[:1]
+    return f"{visible}***@{domain}"
+
+
+def _send_smtp(message: EmailMessage) -> None:
+    with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=SMTP_TIMEOUT) as smtp:
+        smtp.starttls(context=ssl.create_default_context())
+        smtp.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+        smtp.send_message(message)
